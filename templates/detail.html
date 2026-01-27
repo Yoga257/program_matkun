@@ -1,0 +1,76 @@
+{% extends "base.html" %} {% block title %}{{ judul }}{% endblock %} {% block
+extra_css %}
+<style>
+  body {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+
+  .container-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .back-btn {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: clamp(14px, 2.5vw, 16px);
+  }
+
+  .back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+  }
+
+  h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: clamp(24px, 5vw, 36px);
+  }
+
+  .container {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .blok {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    display: block;
+  }
+
+  .blok:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="container-wrapper">
+  <a href="{{ parent_url }}" class="back-btn">← Kembali</a>
+
+  <h1>{{ judul }}</h1>
+
+  <div class="container">
+    {% for s in sub %}
+    <a class="blok" href="/menu/{{ id }}/sub/{{ s.sid }}"> {{ s.judul }} </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

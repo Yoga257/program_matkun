@@ -1,0 +1,90 @@
+{% extends "base.html" %} {% block title %}{{ judul }}{% endblock %} {% block
+extra_css %}
+<style>
+  body {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+
+  .container-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .back-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .judul-box {
+    text-align: center;
+    margin: 30px 0;
+    color: white;
+  }
+
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+
+  .hasil-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="container-wrapper">
+  <a href="{{ parent_url }}" class="back-btn">← Kembali</a>
+
+  <div class="judul-box">
+    <h1>{{ judul }}</h1>
+    <p>{{ rumus }}</p>
+  </div>
+
+  <div class="box">
+    <form method="POST">
+      <label>Masukkan f(x):</label>
+      <input name="fx" placeholder="contoh: (2*x^2+3*x)/(x^2-1)" required />
+
+      {% if judul != "Limit Tak Hingga" %}
+      <label>Masukkan nilai x:</label>
+      <input type="number" step="any" name="x" required />
+      {% endif %} {% if hasil != None %}
+      <div class="hasil-box">Hasil: {{ hasil }}</div>
+      {% endif %}
+
+      <button type="submit">🧮 Hitung</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
