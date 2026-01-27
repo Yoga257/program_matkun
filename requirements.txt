@@ -1,7 +1,3 @@
-<<<<<<< HEAD
 flask
 sympy
-=======
-Flask
-sympy
->>>>>>> fc2e056
+numpy

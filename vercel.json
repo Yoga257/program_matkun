@@ -1,15 +1,5 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "api/contoh.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "api/contoh.py"
-    }
-  ]
+  "builds": [{ "src": "api/contoh.py", "use": "@vercel/python" }],
+  "routes": [{ "src": "/(.*)", "dest": "api/contoh.py" }]
 }
