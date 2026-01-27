@@ -4,37 +4,35 @@ extra_css %}
   body {
     background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
   }
-
   .container-wrapper {
     max-width: 800px;
     margin: 0 auto;
   }
-
   .back-btn {
     color: white;
     text-decoration: none;
     font-weight: bold;
   }
-
   .judul-box {
     text-align: center;
     margin: 30px 0;
     color: white;
   }
-
   .box {
     background: white;
     padding: 30px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
-
   label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> fc2e056
   input,
   select {
     width: 100%;
@@ -42,7 +40,6 @@ extra_css %}
     border-radius: 10px;
     border: 2px solid #ddd;
   }
-
   button {
     width: 100%;
     margin-top: 20px;
@@ -53,7 +50,6 @@ extra_css %}
     border-radius: 10px;
     font-weight: bold;
   }
-
   .hasil-box {
     margin-top: 20px;
     padding: 20px;
@@ -66,14 +62,13 @@ extra_css %}
 {% endblock %} {% block content %}
 <div class="container-wrapper">
   <a href="{{ parent_url }}" class="back-btn">← Kembali</a>
-
   <div class="judul-box">
     <h1>{{ judul }}</h1>
     <p>{{ rumus }}</p>
   </div>
-
   <div class="box">
     <form method="POST">
+<<<<<<< HEAD
       {% if judul == "Fungsi Komposisi" %}
       <label>Masukkan f(x):</label>
       <input name="fx" placeholder="contoh: 2*x+3" required />
@@ -81,11 +76,18 @@ extra_css %}
       <label>Masukkan g(x):</label>
       <input name="gx" placeholder="contoh: x^2+1" required />
 
+=======
+      {% if judul == "Fungsi Komposisi" %} <label>Masukkan f(x):</label>
+      <input name="fx" placeholder="contoh: 2*x+3" required />
+      <label>Masukkan g(x):</label>
+      <input name="gx" placeholder="contoh: x^2+1" required />
+>>>>>>> fc2e056
       <label>Pilih Mode:</label>
       <select name="mode">
         <option value="fog">f(g(x))</option>
         <option value="gof">g(f(x))</option>
       </select>
+<<<<<<< HEAD
 
       <label>Masukkan nilai x:</label>
       <input type="number" step="any" name="x" required />
@@ -110,10 +112,23 @@ extra_css %}
       <input type="number" step="any" name="x" required />
 
       {% endif %} {% if hasil != None %}
+=======
+      <label>Masukkan nilai x:</label>
+      <input type="number" step="any" name="x" required /> {% elif judul ==
+      "Fungsi Konstanta" %} <label>Masukkan nilai konstanta (c):</label>
+      <input type="number" step="any" name="x" required /> {% elif judul ==
+      "Fungsi Implisit" %} <label>Masukkan nilai x:</label>
+      <input type="number" step="any" name="x" required /> {% elif judul ==
+      "Limit Tak Hingga" %} <label>Masukkan f(x):</label>
+      <input name="fx" placeholder="contoh: (2*x+1)/x" required /> {% else %}
+      <label>Masukkan f(x):</label>
+      <input name="fx" placeholder="contoh: 2*x+3" required />
+      <label>Masukkan nilai x:</label>
+      <input type="number" step="any" name="x" required /> {% endif %} {% if
+      hasil != None %}
+>>>>>>> fc2e056
       <div class="hasil-box">Hasil: {{ hasil }}</div>
-      {% endif %}
-
-      <button type="submit">🧮 Hitung</button>
+      {% endif %} <button type="submit">🧮 Hitung</button>
     </form>
   </div>
 </div>

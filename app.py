@@ -140,5 +140,9 @@ def hitung(id, sid):
     )
 
 if __name__ == "__main__":
+<<<<<<<< HEAD:app.py
     app.run()
+========
+    app.run(debug=True)
+>>>>>>>> fc2e056:api/contoh.py
 
