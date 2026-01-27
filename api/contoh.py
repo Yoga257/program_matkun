@@ -4,7 +4,8 @@ sys.path.append(os.path.dirname(__file__))
 from flask import Flask, render_template, request
 import matematika as m   # module buatan sendiri
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="../templates")
+handler = app  
 
 @app.route("/")
 def index():
