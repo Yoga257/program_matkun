@@ -1,11 +1,7 @@
-import sys, os
-sys.path.append(os.path.dirname(__file__))
-
 from flask import Flask, render_template, request
-import matematika as m   # module buatan sendiri
+from api import matematika as m  # relative import modul buatan sendiri
 
 app = Flask(__name__, template_folder="../templates")
-handler = app  
 
 @app.route("/")
 def index():
@@ -14,7 +10,7 @@ def index():
         {"id": 2, "judul": "Turunan"},
         {"id": 3, "judul": "Limit"}
     ]
-    return render_template("basse.html", menu=menu)
+    return render_template("index.html", menu=menu)
 
 
 @app.route("/menu/<int:id>")
@@ -48,7 +44,7 @@ def menu2(id):
         sub=sub,
         judul=judul,
         id=id,
-        parent_url="/"          # ⬅️ KEMBALI KE INDEX
+        parent_url="/"
     )
 
 
@@ -58,7 +54,7 @@ def hitung(id, sid):
     judul = ""
     rumus = ""
 
-    # ====== FUNGSI ======
+    # ===== FUNGSI =====
     if sid == 1:
         judul = "Fungsi Invers"
         rumus = "f(x)=ax+b → f⁻¹(x)=(x-b)/a"
@@ -99,7 +95,7 @@ def hitung(id, sid):
             x = float(request.form["x"])
             hasil = m.fungsi_implisit(x)
 
-    # ====== TURUNAN ======
+    # ===== TURUNAN =====
     elif sid == 6:
         judul = "Turunan Aljabar"
         rumus = "f(x)=3x² + 2x → f'(x)=6x + 2"
@@ -116,7 +112,7 @@ def hitung(id, sid):
             x = float(request.form["x"])
             hasil = m.turunan_trigonometri_dinamis(fx, x)
 
-    # ====== LIMIT ======
+    # ===== LIMIT =====
     elif sid == 8:
         judul = "Limit Aljabar"
         rumus = "lim x→2 (x²-4)/(x-2) = 4"
@@ -137,10 +133,9 @@ def hitung(id, sid):
         judul=judul,
         rumus=rumus,
         hasil=hasil,
-        parent_url=f"/menu/{id}"   # ⬅️ KEMBALI KE DETAIL
+        parent_url=f"/menu/{id}"
     )
 
+
 if __name__ == "__main__":
-    app.run()
-
-
+    app.run()  # tanpa debug=True
