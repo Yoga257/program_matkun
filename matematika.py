@@ -1,5 +1,5 @@
-from Fungsi import komposisi_pilih, invers_fungsi, fungsi_konstanta, fungsi_eksplisit, fungsi_implisit
-from Turunan import turunan_aljabar_dinamis, turunan_trigonometri_dinamis
+from fungsi import komposisi_pilih, invers_fungsi, fungsi_konstanta, fungsi_eksplisit, fungsi_implisit
+from turunan import turunan_aljabar_dinamis, turunan_trigonometri_dinamis
 from limit import limit_aljabar_dinamis, limit_tak_hingga_numerik
 
 if __name__ == "__main__":

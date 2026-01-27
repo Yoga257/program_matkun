@@ -10,7 +10,7 @@ def index():
         {"id": 2, "judul": "Turunan"},
         {"id": 3, "judul": "Limit"}
     ]
-    return render_template("index.html", menu=menu)
+    return render_template("basse.html", menu=menu)
 
 
 @app.route("/menu/<int:id>")
@@ -135,7 +135,6 @@ def hitung(id, sid):
         hasil=hasil,
         parent_url=f"/menu/{id}"   # ⬅️ KEMBALI KE DETAIL
     )
-
 
 if __name__ == "__main__":
     app.run(debug=True)
