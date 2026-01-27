@@ -2,16 +2,16 @@ import math
 import re
 
 # =========================
-# HELPER (SATU-SATUNYA)
+# HELPER
 # =========================
 def rapikan_fungsi(expr):
     expr = expr.replace("^", "**")
-    expr = re.sub(r'(\d)(x)', r'\1*\2', expr)
+    expr = re.sub(r'(\d)(x)', r'\1*x', expr)
     expr = re.sub(r'(x)(\d)', r'\1*\2', expr)
     return expr
 
 # =========================
-# FUNGSI KOMPOSISI
+# KOMPOSISI
 # =========================
 def komposisi_pilih(fx, gx, x, mode):
     fx = rapikan_fungsi(fx)
@@ -25,23 +25,17 @@ def komposisi_pilih(fx, gx, x, mode):
         f = eval(fx, {"x": x, "math": math})
         return eval(gx, {"x": f, "math": math})
 
-    else:
-        return "Mode tidak valid"
+    return "Mode tidak valid"
 
 # =========================
-# FUNGSI INVERS (LINEAR)
+# INVERS LINEAR
 # =========================
-def rapikan_linear(expr):
-    expr = expr.replace(" ", "")
-    expr = re.sub(r'(\d)(x)', r'\1*x', expr)  # 2x → 2*x
-    return expr
-
 def invers_fungsi(fx, x):
-    fx = rapikan_linear(fx)
+    fx = rapikan_fungsi(fx)
 
     match = re.match(r'^([+-]?\d*)\*?x([+-]\d+)?$', fx)
     if not match:
-        return "Hanya mendukung fungsi linear ax + b"
+        return "Hanya mendukung ax + b"
 
     a_str, b_str = match.groups()
 
@@ -50,36 +44,31 @@ def invers_fungsi(fx, x):
     elif a_str == "-":
         a = -1
     else:
-        a = int(a_str)
+        a = float(a_str)
 
-    b = int(b_str) if b_str else 0
+    b = float(b_str) if b_str else 0
 
     return (x - b) / a
 
 # =========================
-# FUNGSI eksplisit
+# EKSPLISIT
 # =========================
 def fungsi_eksplisit(fx, x):
     fx = rapikan_fungsi(fx)
     return eval(fx, {"x": x, "math": math})
 
-
 # =========================
-# FUNGSI implisit
+# IMPLISIT
 # =========================
-
 def fungsi_implisit(x):
-    r = 5  # dari x² + y² = 25
+    r = 5
     if x**2 > r**2:
         return "Tidak ada solusi"
-
-    y1 = math.sqrt(r**2 - x**2)
-    y2 = -y1
-    return y1, y2
-
+    y = math.sqrt(r**2 - x**2)
+    return (y, -y)
 
 # =========================
-# FUNGSI konstanta
+# KONSTANTA
 # =========================
 def fungsi_konstanta(c):
     return c
