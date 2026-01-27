@@ -1,3 +1,6 @@
+import sys, os
+sys.path.append(os.path.dirname(__file__))
+
 from flask import Flask, render_template, request
 import matematika as m   # module buatan sendiri
 
@@ -137,4 +140,5 @@ def hitung(id, sid):
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
+
