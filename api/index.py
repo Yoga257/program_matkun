@@ -139,6 +139,3 @@ def hitung(id, sid):
         parent_url=f"/menu/{id}"
     )
 
-
-if __name__ == "__main__":
-    app.run(debug=True)
