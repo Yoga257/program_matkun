@@ -1,4 +1,4 @@
-{% extends "index.html" %} {% block title %}{{ judul }}{% endblock %} {% block
+{% extends "base.html" %} {% block title %}{{ judul }}{% endblock %} {% block
 extra_css %}
 <style>
   body {
@@ -60,8 +60,8 @@ extra_css %}
   <h1>{{ judul }}</h1>
   <div class="container">
     {% for s in sub %}
-    <a class="blok" href="/menu/{{ id }}/sub/{{ s.sid }}"> {{ s.judul }} </a> {%
-    endfor %}
+    <a class="blok" href="/menu/{{ id }}/sub/{{ s.sid }}"> {{ s.judul }} </a>
+    {% endfor %}
   </div>
 </div>
 {% endblock %}

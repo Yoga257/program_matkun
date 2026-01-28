@@ -14,7 +14,9 @@
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         min-height: 100vh;
         padding-top: 90px;
-      } /* ===== HEADER ===== */
+      }
+
+      /* ===== HEADER ===== */
       .header {
         position: fixed;
         top: 0;
@@ -35,7 +37,9 @@
       .logo {
         font-size: 20px;
         font-weight: bold;
-      } /* ===== NAV DESKTOP ===== */
+      }
+
+      /* ===== NAV DESKTOP ===== */
       .nav {
         display: flex;
       }
@@ -48,7 +52,7 @@
       }
       .nav a:hover {
         color: #4facfe;
-      } /* ACTIVE MENU */
+      }
       .nav a.active {
         color: #4facfe;
       }
@@ -61,14 +65,18 @@
         height: 3px;
         background: #4facfe;
         border-radius: 10px;
-      } /* ===== HAMBURGER ===== */
+      }
+
+      /* ===== HAMBURGER ===== */
       .menu-toggle {
         display: none;
         font-size: 26px;
         cursor: pointer;
         user-select: none;
         transition: 0.3s;
-      } /* ===== MOBILE ===== */
+      }
+
+      /* ===== MOBILE ===== */
       @media (max-width: 700px) {
         body {
           padding-top: 90px;
@@ -103,10 +111,14 @@
           transform: translateY(0);
           pointer-events: auto;
         }
-      } /* ===== KONTEN ===== */
+      }
+
+      /* ===== KONTEN ===== */
       .content {
         padding: 20px;
-      } /* ===== PAGE TRANSITION ===== */
+      }
+
+      /* ===== PAGE TRANSITION ===== */
       .page-wrapper {
         animation: pageIn 0.4s ease;
       }
@@ -144,20 +156,67 @@
       <div class="menu-toggle" id="menuBtn">☰</div>
       <!-- NAV -->
       <div class="nav" id="navMenu">
-        <a href="/">Beranda</a> <a href="/menu/1">Fungsi</a>
-        <a href="/menu/2">Turunan</a> <a href="/menu/3">Limit</a>
+        <a href="/">Beranda</a>
+        <a href="/menu/1">Fungsi</a>
+        <a href="/menu/2">Turunan</a>
+        <a href="/menu/3">Limit</a>
       </div>
     </div>
+
     <!-- KONTEN -->
     <div class="content page-wrapper" id="page">
       {% block content %}{% endblock %}
     </div>
+
     <!-- SCRIPT -->
     <script>
       const menuBtn = document.getElementById("menuBtn");
       const navMenu = document.getElementById("navMenu");
       const header = document.getElementById("header");
-      const links = document.querySelectorAll(".nav a"); // Toggle Menu menuBtn.onclick = () => { navMenu.classList.toggle("show"); menuBtn.textContent = navMenu.classList.contains("show") ? "✖" : "☰"; }; // Klik luar = tutup document.addEventListener("click", function (e) { if (!menuBtn.contains(e.target) && !navMenu.contains(e.target)) { navMenu.classList.remove("show"); menuBtn.textContent = "☰"; } }); // Header shrink saat scroll window.addEventListener("scroll", () => { if (window.scrollY > 50) { header.classList.add("shrink"); } else { header.classList.remove("shrink"); } }); // Active link otomatis links.forEach((link) => { if (link.href === window.location.href) { link.classList.add("active"); } }); // ===== PAGE TRANSITION ===== document.querySelectorAll("a").forEach((link) => { link.addEventListener("click", function (e) { if (this.target === "_blank") return; e.preventDefault(); const tujuan = this.getAttribute("href"); document.getElementById("page").classList.add("page-out"); setTimeout(() => { window.location.href = tujuan; }, 250); }); });
+      const links = document.querySelectorAll(".nav a");
+
+      // Toggle Menu
+      menuBtn.onclick = () => {
+        navMenu.classList.toggle("show");
+        menuBtn.textContent = navMenu.classList.contains("show") ? "✖" : "☰";
+      };
+
+      // Klik luar = tutup
+      document.addEventListener("click", function (e) {
+        if (!menuBtn.contains(e.target) && !navMenu.contains(e.target)) {
+          navMenu.classList.remove("show");
+          menuBtn.textContent = "☰";
+        }
+      });
+
+      // Header shrink saat scroll
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          header.classList.add("shrink");
+        } else {
+          header.classList.remove("shrink");
+        }
+      });
+
+      // Active link otomatis
+      links.forEach((link) => {
+        if (link.href === window.location.href) {
+          link.classList.add("active");
+        }
+      });
+
+      // Page transition
+      document.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          if (this.target === "_blank") return;
+          e.preventDefault();
+          const tujuan = this.getAttribute("href");
+          document.getElementById("page").classList.add("page-out");
+          setTimeout(() => {
+            window.location.href = tujuan;
+          }, 250);
+        });
+      });
     </script>
   </body>
 </html>
